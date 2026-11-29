@@ -1,29 +1,39 @@
 # OS Lab 5 - Process Management, Linker & Loader
 
-## Description
-C programs from the CSE233 (Operating Systems) Lab 5 at Alamein International University, with a makefile to build and run them and written answers about the linker and the loader.
 
-- `process_creation.c` - creating a child process with `fork()`
-- `file1.c` + `file2.c` - two files linked together (role of the linker)
-- `simple_program.c` - a simple program inspected with `ldd` (role of the loader)
-- `answers.txt` - explanations of every example, the linker, and the loader
+This is my assignment for the Operating Systems course (CSE233) at Alamein International University. It's based on Lab 5 about process management and the linker and loader.
 
-## Installation
-```bash
+## What's in this repo
+
+- `process_creation.c`: creates a child process using fork()
+- `file1.c` and `file2.c`: two files that get linked together into one program
+- `simple_program.c`: a small program I checked with ldd
+- `Makefile`: builds and runs everything
+- `answers.txt`: my explanation of each example, the linker, and the loader
+- `os-lab5.pdf`: screenshots of me compiling and running everything
+
+## How to use it
+
+You need gcc and make. On Ubuntu or WSL:
+
+```
 sudo apt install build-essential
+```
+
+Then clone the repo and run:
+
+```
 git clone https://github.com/jasminebeshir3-pixel/os-lab5.git
-cd os-lab5cd <repo-name>
+cd os-lab5
+make
+make run
 ```
 
-## Usage
-```bash
-make        # compile all programs
-make run    # run all programs and show ldd output
-make clean  # remove executables and object files
-```
+`make clean` deletes the compiled files.
 
-Background process commands from the lab (run in the terminal):
-```bash
+For the background process part of the lab I used these commands in the terminal:
+
+```
 sleep 300 &
 jobs
 ps aux | grep sleep
@@ -32,11 +42,10 @@ kill -CONT <PID>
 kill <PID>
 ```
 
-## Authors
+## Author
+
 Jasmine Beshir
 
 ## License
-Distributed under the MIT License. See `LICENSE` for more information.
 
-## Project status
-Completed as a course assignment.
+MIT License. Check the `LICENSE` file.
